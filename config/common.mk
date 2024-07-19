@@ -98,16 +98,23 @@ include vendor/custom/config/ota.mk
 # Version
 include vendor/custom/config/version.mk
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 <<<<<<< HEAD
+=======
+
+>>>>>>> 856d0d9 (soong: Conditionally spoof ro.product.first_api_level to 32)
 SOONG_CONFIG_NAMESPACES += lineageGlobalVars
 SOONG_CONFIG_lineageGlobalVars += \
     spoof_first_api_level_32
 
 # Soong bool variables
 SOONG_CONFIG_lineageGlobalVars_spoof_first_api_level_32 := $(SPOOF_FIRST_API_LEVEL_32)
+<<<<<<< HEAD
 =======
 -include vendor/certification/config.mk
 >>>>>>> 4a7d513 (config: Include vendor/certification)
 =======
 >>>>>>> cc52014 (Revert "config: Include vendor/certification")
+=======
+>>>>>>> 856d0d9 (soong: Conditionally spoof ro.product.first_api_level to 32)
