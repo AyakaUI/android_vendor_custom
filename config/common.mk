@@ -50,7 +50,11 @@ include vendor/custom/config/pixel.mk
 # EPPE
 ifneq ($(TARGET_DISABLE_EPPE),true)
 # Require all requested packages to exist
+<<<<<<< HEAD
 $(call enforce-product-packages-exist-internal,$(wildcard device/*/$(CUSTOM_BUILD)/$(TARGET_PRODUCT).mk),product_manifest.xml rild Calendar android.hidl.memory@1.0-impl.vendor vndk_apex_snapshot_package vendor_supplemental_security_patches.xml)
+=======
+$(call enforce-product-packages-exist-internal,$(wildcard device/*/$(AYAKA_BUILD)/$(TARGET_PRODUCT).mk),product_manifest.xml rild Calendar android.hidl.memory@1.0-impl.vendor vndk_apex_snapshot_package)
+>>>>>>> 51dc9c0 (treewide: adapt for AyakaUI)
 endif
 
 # Lineage-specific file
