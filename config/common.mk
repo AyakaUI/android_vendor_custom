@@ -102,6 +102,7 @@ include vendor/custom/config/ota.mk
 
 # Version
 include vendor/custom/config/version.mk
+<<<<<<< HEAD
 
 <<<<<<< HEAD
 SOONG_CONFIG_NAMESPACES += lineageGlobalVars
@@ -113,3 +114,5 @@ SOONG_CONFIG_lineageGlobalVars_spoof_first_api_level_32 := $(SPOOF_FIRST_API_LEV
 =======
 -include vendor/certification/config.mk
 >>>>>>> 4a7d513 (config: Include vendor/certification)
+=======
+>>>>>>> cc52014 (Revert "config: Include vendor/certification")
