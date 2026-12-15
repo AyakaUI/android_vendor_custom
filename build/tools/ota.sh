@@ -226,7 +226,7 @@ EOF
 
 convert_download_url() {
     local filename="$1"
-    URL="https://ayakaui.vercel.app/d/${OTA_REPO_BRANCH}/${DEVICE}/${filename}"
+    URL="https://ayakaui-download-proxy.ayakaui.workers.dev/d/${OTA_REPO_BRANCH}/${DEVICE}/${filename}"
 }
 
 create_local_json() {
