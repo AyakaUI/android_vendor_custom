@@ -42,7 +42,12 @@ PRODUCT_COPY_FILES += \
 endif
 
 # GMS
+ifeq ($(WITH_GMS),true)
 include vendor/custom/config/pixel.mk
+AYAKA_BUILD_TYPE ?= GAPPS
+else
+AYAKA_BUILD_TYPE ?= VANILLA
+endif
 
 # EPPE
 ifneq ($(TARGET_DISABLE_EPPE),true)
