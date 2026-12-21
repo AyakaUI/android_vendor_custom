@@ -16,16 +16,15 @@
 # -----------------------------------------------------------------
 # AyakaUI OTA update package
 
-AYAKA_TARGET_PACKAGE := $(PRODUCT_OUT)/AyakaUI_$(AYAKA_VERSION).zip
-
 MD5 := prebuilts/build-tools/path/$(HOST_PREBUILT_TAG)/md5sum
 
-$(AYAKA_TARGET_PACKAGE): $(INTERNAL_OTA_PACKAGE_TARGET)
-	$(hide) ln -f $(INTERNAL_OTA_PACKAGE_TARGET) $(AYAKA_TARGET_PACKAGE)
-	$(hide) $(MD5) $(AYAKA_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(AYAKA_TARGET_PACKAGE).md5sum
-	$(hide) ./vendor/custom/build/tools/banner.sh
-	$(hide) ./vendor/custom/build/tools/ota.sh $(TARGET_PRODUCT_SHORT) --json
-	@echo "Package Complete: $(AYAKA_TARGET_PACKAGE)" >&2
-
 .PHONY: ayaka
-ayaka: $(AYAKA_TARGET_PACKAGE) $(DEFAULT_GOAL)
+ayaka: $(INTERNAL_OTA_PACKAGE_TARGET) $(DEFAULT_GOAL)
+	$(hide) set -e; _cdate=$$(date -u -d @$$(cat $(BUILD_DATETIME_FILE)) +%Y%m%d-%H%M); \
+		_pkg="$(PRODUCT_OUT)/AyakaUI_$(AYAKA_VERSION)-$${_cdate}.zip"; \
+		rm -f "$(PRODUCT_OUT)"/AyakaUI_$(AYAKA_VERSION)-*.zip "$(PRODUCT_OUT)"/AyakaUI_$(AYAKA_VERSION)-*.zip.md5sum; \
+		ln -f $(INTERNAL_OTA_PACKAGE_TARGET) "$$_pkg"; \
+		$(MD5) "$$_pkg" | sed "s|$(PRODUCT_OUT)/||" > "$${_pkg}.md5sum"; \
+		./vendor/custom/build/tools/banner.sh; \
+		./vendor/custom/build/tools/ota.sh $(TARGET_PRODUCT_SHORT) --json; \
+		echo "Package Complete: $$_pkg" >&2
