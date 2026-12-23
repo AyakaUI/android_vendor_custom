@@ -117,6 +117,9 @@
         <item>device_personalization_services/SmartRecPixelSearch__enable_spelling_correction=true</item>
         <item>device_personalization_services/SmartRecPixelSearch__spelling_checker_frequency_score_overrides_map={\"8\":-7}</item>
 
+        <!-- ASI runs in the private compute sandbox, which is denied WRITE_SECURE_SETTINGS -->
+        <item>device_personalization_services/PccNext__use_astrea_feature_setting_writer=true</item>
+
         <!-- Google Live Translate -->
         <item>device_personalization_services/SimpleStorage__disable_live_translate_dao_provider=false</item>
         <item>device_personalization_services/Translate__app_blocklist=com.google.android.platform.device_personalization_services/Translate__app_blocklist/string=com.google.android.talk,com.kakao.talk,com.google.android.apps.messaging,org.telegram.messenger,org.telegram.messenger.beta,org.thunderdog.challegram,org.thoughtcrime.securesms,com.whatsapp,com.facebook.orca,com.snapchat.android</item>
