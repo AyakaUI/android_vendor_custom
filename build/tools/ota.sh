@@ -7,7 +7,7 @@ set -eo pipefail
 
 # Global Variables
 ROM_NAME="AyakaUI"
-BUILD_VERSION="17.0"
+BUILD_VERSION="17.2"
 OTA_REPO_URL="https://github.com/AyakaUI/official_devices.git"
 OTA_REPO_BRANCH="seventeen"
 OTA_REPO_DIR="$HOME/tmp/ayaka_ota"
